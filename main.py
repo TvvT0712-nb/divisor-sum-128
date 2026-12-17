@@ -5,11 +5,10 @@ def f(n,c=1):
  for a in range(2,38):
   if n%a<1:return a
   x=pow(a,d,n)
-  if 1<x<n-1 and all((x:=x*x%n)!=n-1 for _ in range(s-1)):break
+  if 1<x<n-1 and all((x:=x*x%n)+1-n for _ in range(s-1)):break
  else:return n
  x=y=2;d=1
- while d<2:
-  x=(x*x+c)%n;y=(y*y+c)%n;y=(y*y+c)%n;d=math.gcd(x-y,n)
+ while d<2:x=(x*x+c)%n;y=(y*y+c)%n;y=(y*y+c)%n;d=math.gcd(x-y,n)
  return f(d)if d<n else f(n,c+1)
 g,=os.listdir('/input');o=open('/output/'+g[:-2]+'out','w')
 for n in map(int,open('/input/'+g).read().split()[1:]):
